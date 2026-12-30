@@ -1,0 +1,179 @@
+﻿@model CreateNoteDto
+
+@{
+    ViewData["Title"] = "Yeni Not Ekle";
+}
+
+<style>
+    .create-note-wrapper {
+        max-width: 540px;
+        margin: 40px auto;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+
+    .sticky-note-form {
+        background-color: #FFF9C4;
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .sticky-note-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        border-bottom: 1px dashed rgba(0, 0, 0, 0.18);
+    }
+
+        .sticky-note-header h2 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c2c2c;
+        }
+
+    .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .field-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #444;
+    }
+
+    .note-textarea {
+        width: 100%;
+        min-height: 210px;
+        padding: 16px;
+        border: 1px dashed rgba(0, 0, 0, 0.25);
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.7);
+        font-size: 16px;
+        line-height: 1.5;
+        color: #2c2c2c;
+        resize: vertical;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+        .note-textarea:focus {
+            border-color: #FF6B6B;
+            background-color: #ffffff;
+        }
+
+    .meta-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: #444;
+    }
+
+    .date-input {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        background-color: rgba(255, 255, 255, 0.75);
+        font-size: 13px;
+        color: #2c2c2c;
+    }
+
+    .check-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+    }
+
+        .check-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #2e7d32;
+            cursor: pointer;
+        }
+
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 6px;
+        gap: 12px;
+    }
+
+    .back-link {
+        color: #444;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+    .save-btn {
+        background-color: #FF6B6B;
+        color: #ffffff;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+        transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+        .save-btn:hover {
+            background-color: #FA5252;
+            transform: translateY(-2px);
+        }
+</style>
+
+<div class="create-note-wrapper">
+    <form asp-action="CreateNote" method="post" class="sticky-note-form">
+        <div class="sticky-note-header">
+            <h2>Yeni Not</h2>
+        </div>
+
+        <div class="field-group">
+            <label asp-for="Content" class="field-label">Not İçeriği</label>
+            <textarea asp-for="Content"
+                      class="note-textarea"
+                      placeholder="Aklındakini buraya yaz..."
+                      required></textarea>
+        </div>
+
+       @*  <div class="meta-row">
+            <div class="field-group" style="margin: 0;">
+                <label asp-for="CreatedDate" class="field-label">Tarih</label>
+                <input asp-for="CreatedDate"
+                       type="datetime-local"
+                       class="date-input"
+                       value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+            </div>
+
+            <label class="check-label">
+                <input asp-for="IsDone" type="checkbox" />
+                <span>Tamamlandı olarak ekle</span>
+            </label>
+        </div> *@
+
+        <div class="form-actions">
+            <a asp-action="NoteList" class="back-link">← Listeye Dön</a>
+            <button type="submit" class="save-btn">Notu Kaydet</button>
+        </div>
+    </form>
+</div>

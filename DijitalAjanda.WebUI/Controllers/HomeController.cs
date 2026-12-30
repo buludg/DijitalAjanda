@@ -2,7 +2,7 @@ using DijitalAjanda.WebUI.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace DijitalAjanda.WebUI.Controllers
+namespace ApiProjeKampi.WebUI.Controllers
 {
     public class HomeController : Controller
     {
